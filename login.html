@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Login to Roboshop - Access your account and manage your robotic solutions"/>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&family=Manrope:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+    <title>Login - Roboshop</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#7317cf",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191121",
+                    },
+                    fontFamily: {
+                        display: ["Manrope"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div class="relative flex min-h-screen w-full flex-col">
+        <!-- Header -->
+        <header class="sticky top-0 z-10 w-full bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm" role="banner">
+            <div class="container mx-auto flex items-center justify-between whitespace-nowrap px-4 sm:px-6 lg:px-8 py-3 border-b border-primary/20 dark:border-primary/30">
+                <!-- Logo and brand -->
+                <div class="flex items-center gap-4">
+                    <div class="h-6 w-6 text-primary" aria-hidden="true">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-white">
+                        <a href="index.html" class="focus-visible:focus">Roboshop</a>
+                    </h1>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center gap-9" role="navigation" aria-label="Main navigation">
+                    <a class="text-sm font-medium leading-normal text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="catalogue.html">Products</a>
+                    <a class="text-sm font-medium leading-normal text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="index.html#about">About</a>
+                    <a class="text-sm font-medium leading-normal text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="index.html#support">Support</a>
+                </nav>
+                
+                <!-- Action buttons -->
+                <div class="flex items-center gap-2">
+                    <a href="cart.html" class="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors focus-visible:focus" aria-label="View shopping cart">
+                        <svg fill="currentColor" height="20px" viewBox="0 0 256 256" width="20px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M96,216a16,16,0,1,0,16,16A16,16,0,0,0,96,216Zm80,0a16,16,0,1,0,16,16A16,16,0,0,0,176,216ZM232.07,60.16A12,12,0,0,0,220.8,56H69.22L65.1,29.14A12,12,0,0,0,53.38,20H24A12,12,0,0,0,24,44H45.38l4.8,24H208l-8.8,44H96a12,12,0,0,0,0,24H200a12,12,0,0,0,11.2-7.84l12.8-32A12,12,0,0,0,232.07,60.16Z"></path>
+                        </svg>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="login.html" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:bg-primary/90 transition-colors focus-visible:focus" aria-label="Sign in to your account">
+                        <span class="truncate">Sign In</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main content -->
+        <main id="main-content" role="main">
+            <!-- Login Section -->
+            <section class="py-16 sm:py-24">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-md mx-auto">
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-8">
+                            <!-- Login Form -->
+                            <div id="login-form">
+                                <div class="text-center mb-8">
+                                    <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Welcome Back</h1>
+                                    <p class="text-gray-600 dark:text-gray-400">Sign in to your Roboshop account</p>
+                                </div>
+                                
+                                <form id="loginForm" class="space-y-6">
+                                    <div>
+                                        <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
+                                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your email">
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password</label>
+                                        <input type="password" id="password" name="password" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your password">
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary">
+                                            <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">Remember me</span>
+                                        </label>
+                                        <a href="#" class="text-sm text-primary hover:text-primary/80 focus-visible:focus">Forgot password?</a>
+                                    </div>
+                                    
+                                    <button type="submit" class="w-full bg-primary text-white py-3 px-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors focus-visible:focus">
+                                        Sign In
+                                    </button>
+                                </form>
+                                
+                                <div class="mt-6 text-center">
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                                        Don't have an account? 
+                                        <button onclick="showRegisterForm()" class="text-primary hover:text-primary/80 focus-visible:focus font-medium">Create one</button>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Registration Form -->
+                            <div id="register-form" class="hidden">
+                                <div class="text-center mb-8">
+                                    <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Create Account</h1>
+                                    <p class="text-gray-600 dark:text-gray-400">Join Roboshop and discover the future of robotics</p>
+                                </div>
+                                
+                                <form id="registerForm" class="space-y-6">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label for="firstName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">First Name</label>
+                                            <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="First name">
+                                        </div>
+                                        <div>
+                                            <label for="lastName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Last Name</label>
+                                            <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Last name">
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="registerEmail" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
+                                        <input type="email" id="registerEmail" name="email" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your email">
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="registerPassword" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password</label>
+                                        <input type="password" id="registerPassword" name="password" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Create a password">
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="confirmPassword" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Confirm Password</label>
+                                        <input type="password" id="confirmPassword" name="confirmPassword" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Confirm your password">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="flex items-start">
+                                            <input type="checkbox" required class="mt-1 rounded border-gray-300 text-primary focus:ring-primary">
+                                            <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">
+                                                I agree to the <a href="#" class="text-primary hover:text-primary/80 focus-visible:focus">Terms of Service</a> and <a href="#" class="text-primary hover:text-primary/80 focus-visible:focus">Privacy Policy</a>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    
+                                    <button type="submit" class="w-full bg-primary text-white py-3 px-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors focus-visible:focus">
+                                        Create Account
+                                    </button>
+                                </form>
+                                
+                                <div class="mt-6 text-center">
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                                        Already have an account? 
+                                        <button onclick="showLoginForm()" class="text-primary hover:text-primary/80 focus-visible:focus font-medium">Sign in</button>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Demo Credentials -->
+                        <div class="mt-8 bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">Demo Credentials</h3>
+                            <p class="text-sm text-blue-700 dark:text-blue-300 mb-2">You can use these credentials to test the login functionality:</p>
+                            <div class="text-sm text-blue-600 dark:text-blue-400">
+                                <p><strong>Email:</strong> demo@roboshop.com</p>
+                                <p><strong>Password:</strong> demo123</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-primary/5 dark:bg-primary/10" role="contentinfo">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="flex flex-wrap items-center justify-center gap-6 text-center">
+                        <a class="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="index.html#about">About Us</a>
+                        <a class="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="index.html#contact">Contact</a>
+                        <a class="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="#privacy">Privacy Policy</a>
+                        <a class="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="#terms">Terms of Service</a>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors focus-visible:focus" href="#" aria-label="Follow us on Twitter">
+                            <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M247.39,68.94A8,8,0,0,0,240,64H209.57A48.66,48.66,0,0,0,168.1,40a46.91,46.91,0,0,0-33.75,13.7A47.9,47.9,0,0,0,120,88v6.09C79.74,83.47,46.81,50.72,46.46,50.37a8,8,0,0,0-13.65,4.92c-4.31,47.79,9.57,79.77,22,98.18a110.93,110.93,0,0,0,21.88,24.2c-15.23,17.53-39.21,26.74-39.47,26.84a8,8,0,0,0-3.85,11.93c.75,1.12,3.75,5.05,11.08,8.72C53.51,229.7,65.48,232,80,232c70.67,0,129.72-54.42,135.75-124.44l29.91-29.9A8,8,0,0,0,247.39,68.94Zm-45,29.41a8,8,0,0,0-2.32,5.14C196,166.58,143.28,216,80,216c-10.56,0-18-1.4-23.22-3.08,11.51-6.25,27.56-17,37.88-32.48A8,8,0,0,0,92,169.08c-.47-.27-43.91-26.34-44-96,16,13,45.25,33.17,78.67,38.79A8,8,0,0,0,136,104V88a32,32,0,0,1,9.6-22.92A30.94,30.94,0,0,1,167.9,56c12.66.16,24.49,7.88,29.44,19.21A8,8,0,0,0,204.67,80h16Z"></path>
+                            </svg>
+                        </a>
+                        <a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors focus-visible:focus" href="#" aria-label="Follow us on Instagram">
+                            <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path>
+                            </svg>
+                        </a>
+                        <a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors focus-visible:focus" href="#" aria-label="Follow us on Facebook">
+                            <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-500 dark:text-gray-400 mt-8">© 2024 Roboshop. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            setupFormHandlers();
+        });
+
+        function showRegisterForm() {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+        }
+
+        function showLoginForm() {
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+        }
+
+        function setupFormHandlers() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                // Demo authentication
+                if (email === 'demo@roboshop.com' && password === 'demo123') {
+                    localStorage.setItem('user', JSON.stringify({
+                        email: email,
+                        name: 'Demo User',
+                        loginTime: new Date().toISOString()
+                    }));
+                    alert('Login successful! Redirecting to homepage...');
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Invalid credentials. Please use the demo credentials provided.');
+                }
+            });
+            
+            // Registration form
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const password = formData.get('password');
+                const confirmPassword = formData.get('confirmPassword');
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                
+                // Simulate successful registration
+                localStorage.setItem('user', JSON.stringify({
+                    email: formData.get('email'),
+                    name: `${formData.get('firstName')} ${formData.get('lastName')}`,
+                    loginTime: new Date().toISOString()
+                }));
+                
+                alert('Registration successful! Welcome to Roboshop!');
+                window.location.href = 'index.html';
+            });
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = count;
+        }
+    </script>
+</body>
+</html>

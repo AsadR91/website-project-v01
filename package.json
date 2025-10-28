@@ -1,0 +1,46 @@
+{
+  "name": "roboshop-website",
+  "version": "1.0.0",
+  "description": "A modern, responsive website showcasing cutting-edge robotic solutions",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "dev": "npx live-server --port=8000 --open=/index.html",
+    "build": "echo 'No build process required - static site'",
+    "deploy": "echo 'Deploy to your preferred static hosting service'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linting configured'"
+  },
+  "keywords": [
+    "robotics",
+    "website",
+    "static",
+    "html",
+    "tailwind",
+    "responsive",
+    "accessibility"
+  ],
+  "author": "Roboshop Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/roboshop-devops-project-v1/roboshop-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/roboshop-devops-project-v1/roboshop-website/issues"
+  },
+  "homepage": "https://github.com/roboshop-devops-project-v1/roboshop-website#readme",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

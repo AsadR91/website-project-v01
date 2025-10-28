@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>About | Roboshop</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#7317cf",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191121",
+                    },
+                    fontFamily: {
+                        display: ["Manrope"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="relative flex min-h-screen w-full flex-col">
+        <!-- Header -->
+        <header class="sticky top-0 z-10 w-full bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm" role="banner">
+            <div class="container mx-auto flex items-center justify-between whitespace-nowrap px-4 sm:px-6 lg:px-8 py-3 border-b border-primary/20 dark:border-primary/30">
+                <div class="flex items-center gap-4">
+                    <div class="h-6 w-6 text-primary" aria-hidden="true">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-white">
+                        <a href="index.html" class="focus-visible:focus">Roboshop</a>
+                    </h1>
+                </div>
+                <nav class="hidden md:flex items-center gap-9" role="navigation" aria-label="Main navigation">
+                    <a class="text-sm font-medium leading-normal text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="catalogue.html">Products</a>
+                    <a class="text-sm font-medium leading-normal text-primary dark:text-primary" href="about.html" aria-current="page">About</a>
+                    <a class="text-sm font-medium leading-normal text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="support.html">Support</a>
+                </nav>
+                <div class="flex items-center gap-2">
+                    <a href="cart.html" class="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors focus-visible:focus" aria-label="View shopping cart">
+                        <svg fill="currentColor" height="20px" viewBox="0 0 256 256" width="20px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M96,216a16,16,0,1,0,16,16A16,16,0,0,0,96,216Zm80,0a16,16,0,1,0,16,16A16,16,0,0,0,176,216ZM232.07,60.16A12,12,0,0,0,220.8,56H69.22L65.1,29.14A12,12,0,0,0,53.38,20H24A12,12,0,0,0,24,44H45.38l4.8,24H208l-8.8,44H96a12,12,0,0,0,0,24H200a12,12,0,0,0,11.2-7.84l12.8-32A12,12,0,0,0,232.07,60.16Z"></path>
+                        </svg>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <main id="main-content" role="main" class="flex-1 bg-transparent">
+            <section class="py-16 sm:py-24 lg:py-32">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-10 max-w-4xl mx-auto">
+                        <h2 class="text-4xl font-bold mb-3 text-gray-900 dark:text-white">About Roboshop</h2>
+                        <p class="text-lg text-gray-700 dark:text-gray-400 mb-6">Roboshop is at the forefront of robotics innovation, dedicated to bringing state-of-the-art robotic technology into homes and businesses around the world. Our journey began with a passion for making the future accessible, combining functional design with seamless automation for all.</p>
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-semibold text-primary mb-2">Our Mission</h3>
+                            <p class="text-gray-700 dark:text-gray-300">To empower people and organizations to achieve more with intelligent automation—making life simpler, smarter, and more inspiring through robotics.</p>
+                        </div>
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-semibold text-primary mb-2">Our Values</h3>
+                            <ul class="list-disc ml-6 text-gray-700 dark:text-gray-300">
+                                <li>Innovation with Purpose</li>
+                                <li>Uncompromising Quality</li>
+                                <li>Customer Focus</li>
+                                <li>Sustainability & Responsibility</li>
+                                <li>Teamwork & Integrity</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-primary mb-6">Meet Our Team</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                                <div class="flex items-center space-x-4">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="CEO" class="w-16 h-16 rounded-full object-cover border-2 border-primary">
+                                    <div>
+                                        <p class="font-bold text-gray-900 dark:text-white">Alex Johnson</p>
+                                        <p class="text-gray-600 dark:text-gray-400 text-xs">Chief Executive Officer</p>
+                                        <p class="text-gray-500 dark:text-gray-400 text-xs">"Visionary leader, passionate about building a smarter world."</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="CTO" class="w-16 h-16 rounded-full object-cover border-2 border-primary">
+                                    <div>
+                                        <p class="font-bold text-gray-900 dark:text-white">Priya Desai</p>
+                                        <p class="text-gray-600 dark:text-gray-400 text-xs">Chief Technology Officer</p>
+                                        <p class="text-gray-500 dark:text-gray-400 text-xs">"Pushing the boundaries of robotics and AI innovation."</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Head of Product" class="w-16 h-16 rounded-full object-cover border-2 border-primary">
+                                    <div>
+                                        <p class="font-bold text-gray-900 dark:text-white">Michael Thompson</p>
+                                        <p class="text-gray-600 dark:text-gray-400 text-xs">Head of Product</p>
+                                        <p class="text-gray-500 dark:text-gray-400 text-xs">"Designing tomorrow’s solutions to today’s problems."</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Customer Success" class="w-16 h-16 rounded-full object-cover border-2 border-primary">
+                                    <div>
+                                        <p class="font-bold text-gray-900 dark:text-white">Sara Lee</p>
+                                        <p class="text-gray-600 dark:text-gray-400 text-xs">Head of Customer Success</p>
+                                        <p class="text-gray-500 dark:text-gray-400 text-xs">"Helping our customers achieve more with robotics."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="text-center py-4 text-sm bg-gray-100 dark:bg-gray-900">
+            &copy; 2024 Roboshop. All rights reserved.
+        </footer>
+    </div>
+    <script>
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        document.querySelector('.cart-count').textContent = count;
+        const cartLink = document.querySelector('a[href="cart.html"]');
+        if (cartLink) {
+            if(count > 0) {
+                cartLink.classList.add('bg-red-500', 'text-white', 'ring-2', 'ring-red-400');
+            } else {
+                cartLink.classList.remove('bg-red-500', 'text-white', 'ring-2', 'ring-red-400');
+            }
+        }
+    }
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html> 

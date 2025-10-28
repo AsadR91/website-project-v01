@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Checkout - Complete your Roboshop order"/>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&family=Manrope:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+    <title>Checkout - Roboshop</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#7317cf",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191121",
+                    },
+                    fontFamily: {
+                        display: ["Manrope"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div class="relative flex min-h-screen w-full flex-col">
+        <!-- Header -->
+        <header class="sticky top-0 z-10 w-full bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm" role="banner">
+            <div class="container mx-auto flex items-center justify-between whitespace-nowrap px-4 sm:px-6 lg:px-8 py-3 border-b border-primary/20 dark:border-primary/30">
+                <!-- Logo and brand -->
+                <div class="flex items-center gap-4">
+                    <div class="h-6 w-6 text-primary" aria-hidden="true">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-white">
+                        <a href="index.html" class="focus-visible:focus">Roboshop</a>
+                    </h1>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center gap-9" role="navigation" aria-label="Main navigation">
+                    <a class="text-sm font-medium leading-normal text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="catalogue.html">Products</a>
+                    <a class="text-sm font-medium leading-normal text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="index.html#about">About</a>
+                    <a class="text-sm font-medium leading-normal text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="index.html#support">Support</a>
+                </nav>
+                
+                <!-- Action buttons -->
+                <div class="flex items-center gap-2">
+                    <a href="cart.html" class="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors focus-visible:focus" aria-label="View shopping cart">
+                        <svg fill="currentColor" height="20px" viewBox="0 0 256 256" width="20px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M96,216a16,16,0,1,0,16,16A16,16,0,0,0,96,216Zm80,0a16,16,0,1,0,16,16A16,16,0,0,0,176,216ZM232.07,60.16A12,12,0,0,0,220.8,56H69.22L65.1,29.14A12,12,0,0,0,53.38,20H24A12,12,0,0,0,24,44H45.38l4.8,24H208l-8.8,44H96a12,12,0,0,0,0,24H200a12,12,0,0,0,11.2-7.84l12.8-32A12,12,0,0,0,232.07,60.16Z"></path>
+                        </svg>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="login.html" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 dark:bg-primary/30 text-primary text-sm font-bold leading-normal tracking-wide hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors focus-visible:focus" aria-label="Sign in to your account">
+                        <span class="truncate">Sign In</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main content -->
+        <main id="main-content" role="main">
+            <!-- Page Header -->
+            <section class="py-8 sm:py-12 bg-primary/5 dark:bg-primary/10">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="text-3xl font-bold leading-tight tracking-tighter text-center text-gray-900 dark:text-white mb-4">Checkout</h1>
+                    <p class="text-center text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Complete your order and experience the future of robotics</p>
+                </div>
+            </section>
+            
+            <!-- Checkout Content -->
+            <section class="py-8 sm:py-12">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-6xl mx-auto">
+                        <!-- Empty Cart Redirect -->
+                        <div id="empty-cart" class="text-center py-12 hidden">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                            </svg>
+                            <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">Your cart is empty</h3>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Add some robotic solutions to your cart first.</p>
+                            <div class="mt-6">
+                                <a href="catalogue.html" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                                    Continue Shopping
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Checkout Form -->
+                        <div id="checkout-content" class="hidden">
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                                <!-- Checkout Form -->
+                                <div class="lg:col-span-2">
+                                    <form id="checkoutForm" class="space-y-8">
+                                        <!-- Shipping Information -->
+                                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">Shipping Information</h2>
+                                            
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                <div>
+                                                    <label for="firstName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">First Name *</label>
+                                                    <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                                </div>
+                                                <div>
+                                                    <label for="lastName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Last Name *</label>
+                                                    <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mt-4">
+                                                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address *</label>
+                                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                            </div>
+                                            
+                                            <div class="mt-4">
+                                                <label for="address" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Street Address *</label>
+                                                <input type="text" id="address" name="address" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                            </div>
+                                            
+                                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                                                <div>
+                                                    <label for="city" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">City *</label>
+                                                    <input type="text" id="city" name="city" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                                </div>
+                                                <div>
+                                                    <label for="state" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">State *</label>
+                                                    <select id="state" name="state" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                                        <option value="">Select State</option>
+                                                        <option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option>
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label for="zipCode" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">ZIP Code *</label>
+                                                    <input type="text" id="zipCode" name="zipCode" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Payment Information -->
+                                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">Payment Information</h2>
+                                            
+                                            <div class="space-y-4">
+                                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Payment Method *</label>
+                                                <div class="flex gap-4 mb-4">
+                                                    <label class="flex items-center">
+                                                        <input type="radio" name="paymentType" value="card" checked class="payment-type-radio text-primary focus:ring-primary">
+                                                        <span class="ml-2 text-sm">Credit Card</span>
+                                                    </label>
+                                                    <label class="flex items-center">
+                                                        <input type="radio" name="paymentType" value="cod" class="payment-type-radio text-primary focus:ring-primary">
+                                                        <span class="ml-2 text-sm">Pay on Delivery</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="card-details">
+                                                <div>
+                                                    <label for="cardNumber" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Card Number *</label>
+                                                    <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                                </div>
+                                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                    <div>
+                                                        <label for="expiryDate" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Expiry Date *</label>
+                                                        <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                                    </div>
+                                                    <div>
+                                                        <label for="cvv" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">CVV *</label>
+                                                        <input type="text" id="cvv" name="cvv" placeholder="123" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <label for="cardName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Name on Card *</label>
+                                                    <input type="text" id="cardName" name="cardName" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mt-6">
+                                                <label class="flex items-start">
+                                                    <input type="checkbox" required class="mt-1 rounded border-gray-300 text-primary focus:ring-primary">
+                                                    <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">
+                                                        I agree to the <a href="#" class="text-primary hover:text-primary/80 focus-visible:focus">Terms of Service</a> and <a href="#" class="text-primary hover:text-primary/80 focus-visible:focus">Privacy Policy</a>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                
+                                <!-- Order Summary -->
+                                <div class="lg:col-span-1">
+                                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 sticky top-4">
+                                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Order Summary</h2>
+                                        
+                                        <div id="order-items" class="space-y-3 mb-6">
+                                            <!-- Order items will be dynamically loaded here -->
+                                        </div>
+                                        
+                                        <div class="space-y-3 mb-6">
+                                            <div class="flex justify-between text-sm">
+                                                <span class="text-gray-600 dark:text-gray-400">Subtotal</span>
+                                                <span class="text-gray-900 dark:text-white" id="subtotal">$0.00</span>
+                                            </div>
+                                            <div class="flex justify-between text-sm">
+                                                <span class="text-gray-600 dark:text-gray-400">Shipping</span>
+                                                <span class="text-gray-900 dark:text-white" id="shipping">$0.00</span>
+                                            </div>
+                                            <div class="flex justify-between text-sm">
+                                                <span class="text-gray-600 dark:text-gray-400">Tax</span>
+                                                <span class="text-gray-900 dark:text-white" id="tax">$0.00</span>
+                                            </div>
+                                            <div class="border-t border-gray-200 dark:border-gray-700 pt-3">
+                                                <div class="flex justify-between text-lg font-semibold">
+                                                    <span class="text-gray-900 dark:text-white">Total</span>
+                                                    <span class="text-primary" id="total">$0.00</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <button onclick="processOrder()" class="w-full bg-primary text-white py-3 px-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors focus-visible:focus">
+                                            Complete Order
+                                        </button>
+                                        
+                                        <div class="mt-6 text-xs text-gray-500 dark:text-gray-400">
+                                            <p>• Secure SSL encryption</p>
+                                            <p>• 30-day return policy</p>
+                                            <p>• Free shipping on orders over $1000</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-primary/5 dark:bg-primary/10" role="contentinfo">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="flex flex-wrap items-center justify-center gap-6 text-center">
+                        <a class="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="index.html#about">About Us</a>
+                        <a class="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="index.html#contact">Contact</a>
+                        <a class="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="#privacy">Privacy Policy</a>
+                        <a class="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="#terms">Terms of Service</a>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors focus-visible:focus" href="#" aria-label="Follow us on Twitter">
+                            <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M247.39,68.94A8,8,0,0,0,240,64H209.57A48.66,48.66,0,0,0,168.1,40a46.91,46.91,0,0,0-33.75,13.7A47.9,47.9,0,0,0,120,88v6.09C79.74,83.47,46.81,50.72,46.46,50.37a8,8,0,0,0-13.65,4.92c-4.31,47.79,9.57,79.77,22,98.18a110.93,110.93,0,0,0,21.88,24.2c-15.23,17.53-39.21,26.74-39.47,26.84a8,8,0,0,0-3.85,11.93c.75,1.12,3.75,5.05,11.08,8.72C53.51,229.7,65.48,232,80,232c70.67,0,129.72-54.42,135.75-124.44l29.91-29.9A8,8,0,0,0,247.39,68.94Zm-45,29.41a8,8,0,0,0-2.32,5.14C196,166.58,143.28,216,80,216c-10.56,0-18-1.4-23.22-3.08,11.51-6.25,27.56-17,37.88-32.48A8,8,0,0,0,92,169.08c-.47-.27-43.91-26.34-44-96,16,13,45.25,33.17,78.67,38.79A8,8,0,0,0,136,104V88a32,32,0,0,1,9.6-22.92A30.94,30.94,0,0,1,167.9,56c12.66.16,24.49,7.88,29.44,19.21A8,8,0,0,0,204.67,80h16Z"></path>
+                            </svg>
+                        </a>
+                        <a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors focus-visible:focus" href="#" aria-label="Follow us on Instagram">
+                            <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path>
+                            </svg>
+                        </a>
+                        <a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors focus-visible:focus" href="#" aria-label="Follow us on Facebook">
+                            <svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-500 dark:text-gray-400 mt-8">© 2024 Roboshop. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize checkout page
+        function toggleCardDetails() {
+            const paymentType = document.querySelector('input[name="paymentType"]:checked').value;
+            const cardFields = document.querySelector('.card-details');
+            const toToggle = [
+                document.getElementById('cardNumber'),
+                document.getElementById('expiryDate'),
+                document.getElementById('cvv'),
+                document.getElementById('cardName')
+            ];
+            if (paymentType === 'cod') {
+                cardFields.style.display = 'none';
+                toToggle.forEach(field => { if (field) field.required = false; });
+            } else {
+                cardFields.style.display = '';
+                toToggle.forEach(field => { if (field) field.required = true; });
+            }
+        }
+        document.querySelectorAll('.payment-type-radio').forEach(radio => {
+            radio.addEventListener('change', toggleCardDetails);
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleCardDetails(); // Initial
+            loadCheckoutData();
+            updateCartCount();
+        });
+
+        function loadCheckoutData() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const emptyCart = document.getElementById('empty-cart');
+            const checkoutContent = document.getElementById('checkout-content');
+            
+            if (cart.length === 0) {
+                emptyCart.classList.remove('hidden');
+                checkoutContent.classList.add('hidden');
+                return;
+            }
+            
+            emptyCart.classList.add('hidden');
+            checkoutContent.classList.remove('hidden');
+            
+            // Load order items
+            const orderItems = document.getElementById('order-items');
+            orderItems.innerHTML = cart.map(item => `
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-center bg-no-repeat bg-cover rounded-lg" style="background-image: url('${item.image}');" role="img" aria-label="${item.name}"></div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-medium text-gray-900 dark:text-white truncate">${item.name}</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Qty: ${item.quantity}</p>
+                    </div>
+                    <span class="text-sm font-semibold text-gray-900 dark:text-white">$${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+            `).join('');
+            
+            updateOrderSummary();
+        }
+
+        function updateOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = subtotal > 1000 ? 0 : 50;
+            const tax = subtotal * 0.08; // 8% tax
+            const total = subtotal + shipping + tax;
+            
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('shipping').textContent = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
+            document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function processOrder() {
+            const form = document.getElementById('checkoutForm');
+            const formData = new FormData(form);
+            const paymentType = formData.get('paymentType');
+            const requiredFields = ['firstName', 'lastName', 'email', 'address', 'city', 'state', 'zipCode'];
+            if(paymentType !== 'cod') {
+                requiredFields.push('cardNumber', 'expiryDate', 'cvv', 'cardName');
+            }
+            let isValid = true;
+            requiredFields.forEach(field => {
+                if (!formData.get(field)) {
+                    isValid = false;
+                    document.getElementById(field).classList.add('border-red-500');
+                } else {
+                    document.getElementById(field).classList.remove('border-red-500');
+                }
+            });
+            if (!isValid) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            const orderId = 'ROB' + Date.now();
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const order = {
+                id: orderId,
+                items: cart,
+                customer: {
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    email: formData.get('email'),
+                    address: formData.get('address'),
+                    city: formData.get('city'),
+                    state: formData.get('state'),
+                    zipCode: formData.get('zipCode')
+                },
+                payment: paymentType === 'cod' ? { type: 'Pay on Delivery' } : {
+                    type: 'Credit Card',
+                    cardNumber: formData.get('cardNumber'),
+                    expiryDate: formData.get('expiryDate'),
+                    cvv: formData.get('cvv'),
+                    cardName: formData.get('cardName')
+                },
+                total: cart.reduce((total, item) => total + (item.price * item.quantity), 0),
+                status: 'processing',
+                orderDate: new Date().toISOString()
+            };
+            localStorage.setItem('currentOrder', JSON.stringify(order));
+            localStorage.removeItem('cart');
+            window.location.href = `order-confirmation.html?orderId=${orderId}`;
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = count;
+        }
+    </script>
+</body>
+</html>

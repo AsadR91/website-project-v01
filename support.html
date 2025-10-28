@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Support | Roboshop</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#7317cf",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191121",
+                    },
+                    fontFamily: {
+                        display: ["Manrope"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="relative flex min-h-screen w-full flex-col">
+        <!-- Header -->
+        <header class="sticky top-0 z-10 w-full bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm" role="banner">
+            <div class="container mx-auto flex items-center justify-between whitespace-nowrap px-4 sm:px-6 lg:px-8 py-3 border-b border-primary/20 dark:border-primary/30">
+                <div class="flex items-center gap-4">
+                    <div class="h-6 w-6 text-primary" aria-hidden="true">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-white">
+                        <a href="index.html" class="focus-visible:focus">Roboshop</a>
+                    </h1>
+                </div>
+                <nav class="hidden md:flex items-center gap-9" role="navigation" aria-label="Main navigation">
+                    <a class="text-sm font-medium leading-normal text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="catalogue.html">Products</a>
+                    <a class="text-sm font-medium leading-normal text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary focus-visible:focus transition-colors" href="about.html">About</a>
+                    <a class="text-sm font-medium leading-normal text-primary dark:text-primary" href="support.html" aria-current="page">Support</a>
+                </nav>
+                <div class="flex items-center gap-2">
+                    <a href="cart.html" class="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors focus-visible:focus" aria-label="View shopping cart">
+                        <svg fill="currentColor" height="20px" viewBox="0 0 256 256" width="20px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M96,216a16,16,0,1,0,16,16A16,16,0,0,0,96,216Zm80,0a16,16,0,1,0,16,16A16,16,0,0,0,176,216ZM232.07,60.16A12,12,0,0,0,220.8,56H69.22L65.1,29.14A12,12,0,0,0,53.38,20H24A12,12,0,0,0,24,44H45.38l4.8,24H208l-8.8,44H96a12,12,0,0,0,0,24H200a12,12,0,0,0,11.2-7.84l12.8-32A12,12,0,0,0,232.07,60.16Z"></path>
+                        </svg>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <main id="main-content" role="main" class="flex-1 bg-transparent">
+            <section class="py-16 sm:py-24 lg:py-32">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-cover bg-center bg-no-repeat rounded-xl flex flex-col gap-6 items-start justify-end px-4 pb-10 sm:px-10 min-h-[480px] hero-content"
+                         style="background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.6) 100%), url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="flex flex-col gap-4 text-left">
+                            <h2 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] sm:text-6xl">Get Help</h2>
+                            <p class="text-gray-200 text-base sm:text-lg max-w-2xl">
+                                Need support or have questions about your order or our products?<br>
+                                You can reach our support team at <a href="mailto:support@roboshop.com" class="text-primary underline hover:text-primary/80">support@roboshop.com</a>. We're here to help!
+                            </p>
+                            <a href="index.html" class="flex min-w-[120px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 sm:h-14 sm:px-8 bg-primary text-white text-base sm:text-lg font-bold leading-normal tracking-wide shadow-lg hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 focus-visible:focus hero-cta mt-2">Return to Home</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="text-center py-4 text-sm bg-gray-100 dark:bg-gray-900">
+            &copy; 2024 Roboshop. All rights reserved.
+        </footer>
+    </div>
+    <script>
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        document.querySelector('.cart-count').textContent = count;
+        const cartLink = document.querySelector('a[href="cart.html"]');
+        if (cartLink) {
+            if(count > 0) {
+                cartLink.classList.add('bg-red-500', 'text-white', 'ring-2', 'ring-red-400');
+            } else {
+                cartLink.classList.remove('bg-red-500', 'text-white', 'ring-2', 'ring-red-400');
+            }
+        }
+    }
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html>
